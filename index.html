@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div id="lockScreen">
+    <div class="lock-container">
+        <div class="lock-header">
+            <span class="lock-cat">🐱</span>
+            <h2> Please Enter the Password my lovely laboon ❤️</h2>
+            <span class="lock-cat">🐱</span>
+        </div>
+        
+        <p class="lock-hint">Hint: The day we reconnected 💜</p>
+        
+        <div class="password-input-wrapper">
+            <span class="sunshine-icon">☀️</span>
+            <input type="password" id="password" placeholder="YYYY-MM-DD">
+            <span class="sunshine-icon">☀️</span>
+        </div>
+        
+        <button onclick="checkPassword()" class="unlock-btn">Unlock 💖</button>
+        
+        <div class="floating-cats">
+            <div class="float-cat">🐱</div>
+            <div class="float-cat">😻</div>
+            <div class="float-cat">🐱</div>
+        </div>
+    </div>
+</div>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MAIN MENU -->
+<div id="mainMenu" class="hidden">
+    <div class="menu-background">
+        <div class="sunshine-bg">☀️</div>
+        <div class="sunshine-bg">☀️</div>
+        <div class="sunshine-bg">☀️</div>
+    </div>
+    <div class="container menu-container">
+        <div class="menu-greeting">
+            <span class="menu-cat">😻</span>
+            <h1>Hi Babi ❤️</h1>
+            <span class="menu-cat">😻</span>
+        </div>
+        
+        <p id="typingText" class="typing-text"></p>
+        <p class="menu-subtitle">Choose what you want to see:</p>
+        
+        <div class="menu-buttons">
+            <button class="menu-btn-custom" onclick="showSection('pictures')">
+                <span class="btn-emoji">📸</span>
+                <span class="btn-text">My Own Museum</span>
+                <span class="btn-emoji">💕</span>
+            </button>
+            <button class="menu-btn-custom" onclick="showSection('letter')">
+                <span class="btn-emoji">💌</span>
+                <span class="btn-text">My Letter For You</span>
+                <span class="btn-emoji">💜</span>
+            </button>
+            <button class="menu-btn-custom" onclick="showSection('compilation')">
+                <span class="btn-emoji">✨</span>
+                <span class="btn-text">Special Compilation</span>
+                <span class="btn-emoji">✨</span>
+            </button>
+            <button class="menu-btn-custom" onclick="showSection('story')">
+                <span class="btn-emoji">📖</span>
+                <span class="btn-text">Our Love Story</span>
+                <span class="btn-emoji">💑</span>
+            </button>
+            <button class="menu-btn-custom" onclick="showSection('dreams')">
+                <span class="btn-emoji">🌈</span>
+                <span class="btn-text">Our Future Dreams</span>
+                <span class="btn-emoji">✨</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- SECTION: PICTURES -->
+<div id="picturesSection" class="section hidden">
+    <div class="container">
+        <button class="back-btn" onclick="backToMenu()">← Back</button>
+        <h1>My Princess 📸</h1>
+        
+        <div class="slider-container">
+            <button class="slider-btn prev-btn" onclick="prevPhoto()">❮</button>
+            
+            <div class="slider">
+                <div class="slides" id="photoSlides">
+                    <img src="photo1.jpg" alt="Photo 1" onclick="openModal(this.src)">
+                    <img src="photo2.jpg" alt="Photo 2" onclick="openModal(this.src)">
+                    <img src="photo3.jpg" alt="Photo 3" onclick="openModal(this.src)">
+                    <img src="photo4.jpg" alt="Photo 4" onclick="openModal(this.src)">
+                    <img src="photo5.jpg" alt="Photo 5" onclick="openModal(this.src)">
+                    <img src="photo6.jpg" alt="Photo 6" onclick="openModal(this.src)">
+                    <img src="photo7.jpg" alt="Photo 7" onclick="openModal(this.src)">
+                    <img src="photo8.jpg" alt="Photo 8" onclick="openModal(this.src)">
+                    <img src="photo9.jpg" alt="Photo 9" onclick="openModal(this.src)">
+                    <img src="photo10.jpg" alt="Photo 10" onclick="openModal(this.src)">
+                    <img src="photo11.jpg" alt="Photo 11" onclick="openModal(this.src)">
+                    <img src="photo21.jpg" alt="Photo 21" onclick="openModal(this.src)">
+                    <img src="photo22.jpg" alt="Photo 22" onclick="openModal(this.src)">
+                    <img src="photo23.jpg" alt="Photo 23" onclick="openModal(this.src)">
+                    <img src="photo24.jpg" alt="Photo 24" onclick="openModal(this.src)">
+                    <img src="photo25.jpg" alt="Photo 25" onclick="openModal(this.src)">
+                    <img src="photo26.jpg" alt="Photo 26" onclick="openModal(this.src)">
+                    <img src="photo27.jpg" alt="Photo 27" onclick="openModal(this.src)">
+                    <img src="photo28.jpg" alt="Photo 28" onclick="openModal(this.src)">
+                    <img src="photo29.jpg" alt="Photo 29" onclick="openModal(this.src)">
+                    <img src="photo30.jpg" alt="Photo 30" onclick="openModal(this.src)">
+                </div>
+            </div>
+            
+            <button class="slider-btn next-btn" onclick="nextPhoto()">❯</button>
+        </div>
+        
+        <div class="photo-counter">
+            <span id="photoIndex">1</span> / 21
+        </div>
+        
+        <p class="section-message">
+            Hi baby as you scroll through the photos I have collected through our journey of reconnecting together let me start by saying thank you my love,
+            for all the memories we have shared together, for all the laughter, the tears, the adventures, and the quiet moments. 
+            Each photo in this gallery is a testament to our love and the beautiful moments we've created together. As you look through them, I hope you can feel the love and happiness that we have shared,
+            remember that each one captures a beautiful memory with you. Thank you for bringing my smile back again my love, 
+            I'm glad that you are back in my life again after 1 year without communication ❤️
+        </p>
+    </div>
+</div>
+
+<!-- SECTION: LETTER -->
+<div id="letterSection" class="section hidden">
+    <div class="container letter-container">
+        <button class="back-btn" onclick="backToMenu()">← Back</button>
+        
+        <!-- ENVELOPE ANIMATION -->
+        <div id="letterEnvelope" class="letter-envelope" onclick="openLetter()">
+            <div class="envelope">
+                <div class="letter-flap"></div>
+                <div class="envelope-body">
+                    <p>Click to open your letter 💌</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ACTUAL LETTER CONTENT -->
+        <div id="letterContent" class="letter-content hidden">
+            <div class="letter-header">
+                <span class="sunshine">☀️</span>
+                <p class="greeting">
+                    My Dearest Chealsey Louise Laxamana ❤️
+                </p>
+                <span class="sunshine">☀️</span>
+            </div>
+            
+            <div class="letter-stats">
+                <div class="stat-box">
+                    <span class="stat-number" id="dayCounter">129</span>
+                    <span class="stat-label">Days Since Reconnected</span>
+                </div>
+            </div>
+            
+            <div class="letter-body" id="letterBodyScroll">
+                <p class="letter-paragraph scroll-reveal">
+                    I wanted to take a moment to make you this letter to show my appreciation and how much I value you my love, Thank you for all the effort that you pour into our relationship and the constant love that you radiate to me everyday, though the distance between is is big, you never fail to make me feel loved, safe, and secured in our relationship you are my home, my light, my peace.
+                </p>
+                
+                <div class="letter-divider">
+                    <span class="cat-emoji">🐱</span>
+                </div>
+                
+                <p class="letter-paragraph scroll-reveal">
+                    Thank you my love that despite my mood or the tampuhans that we have or the misunderstandings or just the days that we feel low or down, thank youf for choosing to be with me nontheless and know that no matter what happens I won't ever leave you my love, your pain is my pain so whenever something is wrong, tell me agad hmm? and I will do my best to make you feel seen and heard in this relationship, I'll do my best to provide and give you honesty, loyalty, faithfulness, security and more. I love you so damn much chealsey louise
+                </p>
+                
+                <div class="letter-divider">
+                    <span class="sunshine">✨</span>
+                </div>
+                
+                <p class="letter-paragraph scroll-reveal">
+                    Lastly baby I hope you liked this simple letter I made for you, I just wanted to make this to not only show that I want to keep making an effort or to show you that I'm consistent. I made this becuase I know everything lately is hard especially midterms that are coming up so I wanted to let you know that you are doing great okay? keep going and don't listen to the noise outside, make your own noise and don't let the negative thoughts take over and fuel the overthinking part of your brain, breathe and go slowly, more importantly at your own pace, babiiii I hope you loved my letter to you 
+                </p>
+                
+                <p class="letter-paragraph scroll-reveal" style="font-size: 0.9em; color: rgba(255, 255, 255, 0.8); margin-top: 15px;">
+                    (P.S: there is no project for school so to say HAHAHAH this was a project but it was for you)
+                </p>
+                
+                <!-- EXPANDABLE SECTIONS -->
+                <div class="expandable-section scroll-reveal">
+                    <button class="expand-btn" onclick="toggleExpand(this)">📖 More Personal Thoughts ▼</button>
+                    <div class="expand-content">
+                        <p class="letter-paragraph">
+                            Every moment with you, from the simplest conversations to our greatest adventures, reminds me why I fell for you. The way you laugh, your kindness, your strength, and your beautiful heart inspire me every single day. I'm so grateful that we found our way back to each other.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="expandable-section scroll-reveal">
+                    <button class="expand-btn" onclick="toggleExpand(this)">🌟 Special Memory Links ▼</button>
+                    <div class="expand-content">
+                        <p class="memory-links">
+                            <a href="#" onclick="jumpToPhoto(0, event)" class="memory-link">📸 cute picture of you</a><br>
+                            <a href="#" onclick="jumpToPhoto(11, event)" class="memory-link">📸 cutie laboon</a><br>
+                            Check the photo gallery to revisit these beautiful moments!
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="expandable-section scroll-reveal">
+                    <button class="expand-btn" onclick="toggleExpand(this)">💌 Future Promises ▼</button>
+                    <div class="expand-content">
+                        <p class="letter-paragraph">
+                            I promise to love you through every season. To celebrate your victories as my own, to comfort you in difficult times, and to build a lifetime of beautiful memories with you. I promise to be patient, kind, and true. I promise to always choose you.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="letter-signature scroll-reveal">
+                    <p>I Love you Chealsey Louise L. Juele<br>
+                    <span class="love-text">Forever Yours</span> 💜
+                    <br><span class="date-signature" id="letterDate"></span></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CONFETTI CONTAINER -->
+        <div id="confettiContainer" class="confetti-container"></div>
+    </div>
+</div>
+
+<!-- SECTION: COMPILATION -->
+<div id="compilationSection" class="section hidden">
+    <div class="container">
+        <button class="back-btn" onclick="backToMenu()">← Back</button>
+        <h1>Special Compilation ✨</h1>
+        
+        <div class="compilation-gallery">
+            <div class="gallery-item" onclick="openModal('photo1.jpg')"><img src="photo1.jpg" alt="Memory 1"></div>
+            <div class="gallery-item" onclick="openModal('photo2.jpg')"><img src="photo2.jpg" alt="Memory 2"></div>
+            <div class="gallery-item" onclick="openModal('photo3.jpg')"><img src="photo3.jpg" alt="Memory 3"></div>
+            <div class="gallery-item" onclick="openModal('photo12.jpg')"><img src="photo12.jpg" alt="Memory 12"></div>
+            <div class="gallery-item" onclick="openModal('photo13.jpg')"><img src="photo13.jpg" alt="Memory 13"></div>
+            <div class="gallery-item" onclick="openModal('photo14.jpg')"><img src="photo14.jpg" alt="Memory 14"></div>
+            <div class="gallery-item" onclick="openModal('photo15.jpg')"><img src="photo15.jpg" alt="Memory 15"></div>
+            <div class="gallery-item" onclick="openModal('photo16.jpg')"><img src="photo16.jpg" alt="Memory 16"></div>
+            <div class="gallery-item" onclick="openModal('photo17.jpg')"><img src="photo17.jpg" alt="Memory 17"></div>
+            <div class="gallery-item" onclick="openModal('photo18.jpg')"><img src="photo18.jpg" alt="Memory 18"></div>
+            <div class="gallery-item" onclick="openModal('photo19.jpg')"><img src="photo19.jpg" alt="Memory 19"></div>
+            <div class="gallery-item" onclick="openModal('photo20.jpg')"><img src="photo20.jpg" alt="Memory 20"></div>
+            <div class="gallery-item" onclick="openModal('photo31.jpg')"><img src="photo31.jpg" alt="Memory 31"></div>
+            <div class="gallery-item" onclick="openModal('photo32.jpg')"><img src="photo32.jpg" alt="Memory 32"></div>
+            <div class="gallery-item" onclick="openModal('photo33.jpg')"><img src="photo33.jpg" alt="Memory 33"></div>
+            <div class="gallery-item" onclick="openModal('photo34.jpg')"><img src="photo34.jpg" alt="Memory 34"></div>
+            <div class="gallery-item" onclick="openModal('photo35.jpg')"><img src="photo35.jpg" alt="Memory 35"></div>
+            <div class="gallery-item" onclick="openModal('photo36.jpg')"><img src="photo36.jpg" alt="Memory 36"></div>
+            <div class="gallery-item" onclick="openModal('photo37.jpg')"><img src="photo37.jpg" alt="Memory 37"></div>
+            <div class="gallery-item" onclick="openModal('photo38.jpg')"><img src="photo38.jpg" alt="Memory 38"></div>
+            <div class="gallery-item" onclick="openModal('photo39.jpg')"><img src="photo39.jpg" alt="Memory 39"></div>
+            <div class="gallery-item" onclick="openModal('photo40.jpg')"><img src="photo40.jpg" alt="Memory 40"></div>
+        </div>
+        
+        <p class="final-message">
+            I made this little gift for you my love just to show my appreciation to you. You mean everything to me, and I'm so grateful to have you in my life. Every moment with you is precious, and I want to spend the rest of my life creating beautiful memories with you.
+        </p>
+        
+        <p class="final-message final-love-note">
+            I love you so much ❤️
+        </p>
+    </div>
+</div>
+<!-- SECTION: LOVE STORY -->
+<div id="storySection" class="section hidden">
+    <div class="container">
+        <button class="back-btn" onclick="backToMenu()">← Back</button>
+        <h1>Our Love Story 📖</h1>
+        
+        <div class="timeline-container">
+            <div class="timeline-event scroll-reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>🌅 The Beginning</h3>
+                    <p>When our paths crossed, everything changed. It started from a simple conversation, a simple greeting like hi or hello
+                        int something more. I felt an instant connection with you, and though we have different intrest we still found a way 
+                        to connect and understand each other. It was the start of something beautiful.</p>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="timeline-event scroll-reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>💔 The Silence</h3>
+                    <p>A year apart taught us how precious our connection truly is. Not only that it also taught us a lot and how to grow as 
+                        individuals. It was a difficult time, but it made us realize how much we truly care for each other and how much we want to be together.
+                        though the pain of being apart was hard, it also made our love stronger and more resilient. It was a test of our love, and more importantnly, 
+                        it was a test of our commitment to each other. that despite all the pain we still wanted to try again and give our love another chance.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="timeline-event scroll-reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>🌟 Reconnection - October 18, 2025</h3>
+                    <p>It started from a simple call, not rushed and not a mistake neither but more of a sign that I was still thinking about you about you
+                        and how much I wanted you back in my life, then there were the notes, simple and very obvious HAHAHAHAHAH and yet you still missed it 
+                        my cutie little labooon, but then came your birhtday and from the moment I sent my message I thought that was it, but God I was wrong, 
+                        that 1 hello from you meant the world to me and from that day on we started talking again, and though your walls were high, I was glad to be 
+                        part of your life again, or rather have glimpse of it.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="timeline-event scroll-reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>💜 Forever</h3>
+                    <p>I know you don't like promises so let me say this instead, I'll do my best to give you the never ending love and treatment
+                        you deserve, Because I want to be the one that puts a smile on your face everyday, and despite the tampuhans and the mistunderstandings that we have 
+                        know that I will love you more than the bad days ahead of us and belive me they are there just waiting to test us, our love for each other, but despite
+                        those days we will do our best as individuals and as a couple to overcome and get through the challenges life that will throw at us and our relationship, 
+                        and though a great distance seperates us, I hope that I can make you feel loved every single day. I love you Chealsey Louise Laxamana, and I can't wait to see what the future holds for us.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="story-stats">
+            <div class="story-stat-box">
+                <span class="stat-title">Memories Made</span>
+                <span class="stat-value" id="memoryCount">11+</span>
+            </div>
+            <div class="story-stat-box">
+                <span class="stat-title">Photos Together</span>
+                <span class="stat-value">20+</span>
+            </div>
+            <div class="story-stat-box">
+                <span class="stat-title">Days Since We Reconnected</span>
+                <span class="stat-value" id="daysAmount">129</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SECTION: OUR DREAMS -->
+<div id="dreamsSection" class="section hidden">
+    <div class="container">
+        <button class="back-btn" onclick="backToMenu()">← Back</button>
+        <h1>Our Future Together 🌈</h1>
+        
+        <div class="dreams-grid">
+            <div class="dream-card scroll-reveal">
+                <div class="dream-icon">🏡</div>
+                <h3>Our Home</h3>
+                <p>Build a cozy home filled with love where we can create endless memories.</p>
+            </div>
+            
+            <div class="dream-card scroll-reveal">
+                <div class="dream-icon">✈️</div>
+                <h3>Adventures</h3>
+                <p>Explore the world together, especially beaches and natural wonders you love.</p>
+            </div>
+            
+            <div class="dream-card scroll-reveal">
+                <div class="dream-icon">👨‍⚕️👩‍⚕️</div>
+                <h3>Your Nursing Career</h3>
+                <p>Support you as you save lives and help people. I'm so proud of your dedication.</p>
+            </div>
+            
+            <div class="dream-card scroll-reveal">
+                <div class="dream-icon">🍰</div>
+                <h3>Your Baking Dreams</h3>
+                <p>Watch you create beautiful dishes and baked goods. I'll be your taste-tester!</p>
+            </div>
+            
+            <div class="dream-card scroll-reveal">
+                <div class="dream-icon">🐱</div>
+                <h3>Cat Family</h3>
+                <p>Have a house full of cats for you to love and cuddle.</p>
+            </div>
+            
+            <div class="dream-card scroll-reveal">
+                <div class="dream-icon">👶</div>
+                <h3>Our Legacy</h3>
+                <p>Build a family and life story that's filled with love, laughter, and purpose.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SECTION: LOVE GAMES & QUIZ -->
+
+
+<!-- SPECIAL DATES CALENDAR -->
+<div class="special-dates-widget">
+    <button class="dates-toggle" onclick="toggleDatesWidget()">📅</button>
+    <div class="dates-popup hidden">
+        <h3>📅 Special Dates</h3>
+        <ul class="dates-list">
+            <li><strong>Feb 18:</strong> When We Reconnected 💜</li>
+            <li><strong>Oct 18 (Soon!):</strong> Chealsey's Birthday 🎂</li>
+        </ul>
+    </div>
+</div>
+
+<!-- MUSIC PLAYER -->
+<div class="music-player hidden">
+    <button class="music-btn" onclick="toggleMusicPlay()" id="musicPlayBtn" title="Play Music">🎵</button>
+    <div class="music-info" id="musicInfo">Now Playing: A thousand years</div>
+</div>
+
+<!-- LETTER WORD COUNT -->
+<div class="letter-word-count hidden" id="wordCount">Words: 0</div><!-- LIGHTBOX MODAL -->
+<div id="photoModal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img class="modal-image" id="modalImage" src="" alt="Full Size">
+    <p class="modal-text" id="photoCaption">Click anywhere or press ESC to close</p>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
